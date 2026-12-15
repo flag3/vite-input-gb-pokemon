@@ -3,26 +3,26 @@ import { getDisplayText } from "../utils/characterMapping";
 import { Label, ProgressBar, Stack, Text } from "@primer/react";
 
 interface InputSequenceProps {
-  sequences: InputPath[];
+  sequences: Array<InputPath>;
   currentStep: number;
-  stateHistory: StateHistory[];
+  stateHistory: Array<StateHistory>;
 }
+
+const formatText = (text: string) => {
+  const lines = text.match(/.{1,16}/g) || [];
+  return lines.join("\n");
+};
 
 export const InputSequence = ({ sequences, currentStep, stateHistory }: InputSequenceProps) => {
   const currentText = getDisplayText(stateHistory);
 
   // 各シーケンスの開始ステップ番号と総ステップ数を1パスで計算
-  const stepOffsets: number[] = [];
+  const stepOffsets: Array<number> = [];
   let totalSteps = 0;
   for (const sequence of sequences) {
     stepOffsets.push(totalSteps);
     totalSteps += sequence.actions.length;
   }
-
-  const formatText = (text: string) => {
-    const lines = text.match(/.{1,16}/g) || [];
-    return lines.join("\n");
-  };
 
   return (
     <Stack className="input-sequence" style={{ gap: "var(--base-size-20)" }}>

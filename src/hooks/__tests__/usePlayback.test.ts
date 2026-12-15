@@ -11,7 +11,7 @@ const buildSequences = (text: string, version: GameVersion) => {
   return findInputSequence(grid, chars.join(""), modes);
 };
 
-const initialHistory = (): StateHistory[] => [
+const initialHistory = (): Array<StateHistory> => [
   { position: { x: 0, y: 0 }, isHiragana: false, action: null, inputChar: null },
 ];
 
@@ -31,7 +31,7 @@ describe("advanceHistory - 履歴からの状態導出", () => {
     // カーソルはヒの真下のフにいる
     const grid = createGrid("GEN1", false);
     const fu = grid.grid.find((item) => item.char === "フ")!;
-    expect(history[history.length - 1].position).toEqual({ x: fu.x, y: fu.y });
+    expect(history.at(-1)!.position).toEqual({ x: fu.x, y: fu.y });
   });
 
   test("全ステップ消化で入力テキストが完成し、それ以上は進まない", () => {

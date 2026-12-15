@@ -5,16 +5,18 @@ import { findShortestPath } from "./pathfinderUtils";
 /**
  * 最適なスペース位置を見つける
  */
+interface SpacePlan {
+  position: CharacterPosition;
+  actions: Array<InputAction>;
+  totalSteps: number;
+}
+
 export const findOptimalSpacePosition = (
   currentPosition: CharacterPosition,
   nextCharPosition: CharacterPosition | null,
   currentIsHiragana: boolean,
   grid: CharacterGrid,
-): {
-  position: CharacterPosition;
-  actions: InputAction[];
-  totalSteps: number;
-} => {
+): SpacePlan => {
   const spacePositions = getSpacePositions(grid.version);
 
   if (spacePositions.hiraganaSpaces.length === 0 && spacePositions.katakanaSpaces.length === 0) {
@@ -27,10 +29,10 @@ export const findOptimalSpacePosition = (
 
   let minTotalSteps = Infinity;
   let optimalPosition = spacePositions.hiraganaSpaces[0] || spacePositions.katakanaSpaces[0];
-  let optimalActions: InputAction[] = [];
+  let optimalActions: Array<InputAction> = [];
 
   // 現在のモードのスペースはそのまま、他のモードのスペースは "s"（モード切替）を先頭に付けて試す
-  const candidates: { spaces: CharacterPosition[]; prefix: InputAction[] }[] = [
+  const candidates: Array<{ spaces: Array<CharacterPosition>; prefix: Array<InputAction> }> = [
     {
       spaces: currentIsHiragana ? spacePositions.hiraganaSpaces : spacePositions.katakanaSpaces,
       prefix: [],
@@ -43,7 +45,7 @@ export const findOptimalSpacePosition = (
 
   for (const { spaces, prefix } of candidates) {
     for (const spacePos of spaces) {
-      const actions: InputAction[] = [...prefix];
+      const actions: Array<InputAction> = [...prefix];
 
       if (currentPosition.x !== spacePos.x || currentPosition.y !== spacePos.y) {
         actions.push(...findShortestPath(currentPosition, spacePos, grid));

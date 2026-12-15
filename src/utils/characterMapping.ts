@@ -9,7 +9,11 @@ import {
 import type { GameVersion, StateHistory } from "../types";
 
 // 半角から全角への変換マップ
-const HALFWIDTH_TO_FULLWIDTH_MAP: { [key: string]: string } = {
+interface CharMap {
+  readonly [char: string]: string;
+}
+
+const HALFWIDTH_TO_FULLWIDTH_MAP: CharMap = {
   "!": "！",
   "?": "？",
   "/": "／",
@@ -37,7 +41,7 @@ const excludeSpecialChars = (char: string): boolean => {
 };
 
 // 各グリッドで使用可能な文字のセット（バージョン別）
-const toCharSet = (grid: string[][]): Set<string> =>
+const toCharSet = (grid: Array<Array<string>>): Set<string> =>
   new Set(grid.flat().filter(excludeSpecialChars));
 
 const KANA_SETS = Object.fromEntries(
@@ -47,13 +51,18 @@ const KANA_SETS = Object.fromEntries(
   ]),
 ) as Record<GameVersion, { hiragana: Set<string>; katakana: Set<string> }>;
 
+interface DecomposedText {
+  chars: Array<string>;
+  modes: Array<boolean>;
+}
+
 export const decomposeTextWithMode = (
   text: string,
   initialIsHiragana: boolean,
   version: GameVersion,
-): { chars: string[]; modes: boolean[] } => {
-  const result: string[] = [];
-  const modes: boolean[] = [];
+): DecomposedText => {
+  const result: Array<string> = [];
+  const modes: Array<boolean> = [];
   let currentIsHiragana = initialIsHiragana;
 
   // スペースを正規化し、半角文字を全角に変換
@@ -72,7 +81,7 @@ export const decomposeTextWithMode = (
 
       if (isDiacriticalMark(c)) {
         result.push(c);
-        modes.push(modes[modes.length - 1] || currentIsHiragana);
+        modes.push(modes.at(-1) || currentIsHiragana);
         continue;
       }
 
@@ -88,20 +97,20 @@ export const decomposeTextWithMode = (
     }
   }
 
-  return { chars: result, modes: modes };
+  return { chars: result, modes };
 };
 
 /**
  * 再生履歴（Aで入力・Bで削除・濁点合成）から現在の表示テキストを復元する
  */
-export const getDisplayText = (history: StateHistory[]): string => {
+export const getDisplayText = (history: Array<StateHistory>): string => {
   let text = "";
 
   for (const state of history) {
     if (state.action === "B") {
       text = text.slice(0, -1);
     } else if (state.action === "A" && state.inputChar) {
-      const lastChar = text[text.length - 1];
+      const lastChar = text.at(-1);
       if (isDakutenChar(state.inputChar)) {
         const combined = lastChar ? DAKUTEN_REVERSE_MAP[lastChar]?.[state.inputChar] : undefined;
         if (combined) {

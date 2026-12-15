@@ -21,10 +21,10 @@ const katakanaGrid = [
 ];
 
 // グリッドの1行を1文字ずつのセルに分解する（全てBMP内のかな/記号なのでコードポイント分割で安全）
-const chars = (row: string): string[] => Array.from(row);
+const chars = (row: string): Array<string> => Array.from(row);
 
 // GEN2下段はカナ切替/ていせい/けっていの3ボタンが各buttonWidthセルを占める
-const bottomRow = (kanaLabel: string, buttonWidth: number): string[] =>
+const bottomRow = (kanaLabel: string, buttonWidth: number): Array<string> =>
   [kanaLabel, "ていせい", "けってい"].flatMap((label) => Array<string>(buttonWidth).fill(label));
 
 const twoGenBoxHiraganaGrid = [
@@ -60,7 +60,10 @@ const twoGenMailKatakanaGrid = [
 ];
 
 // バージョンごとのひらがな/カタカナのベースグリッド
-export const BASE_GRIDS: Record<GameVersion, { hiragana: string[][]; katakana: string[][] }> = {
+export const BASE_GRIDS: Record<
+  GameVersion,
+  { hiragana: Array<Array<string>>; katakana: Array<Array<string>> }
+> = {
   GEN1: { hiragana: hiraganaGrid, katakana: katakanaGrid },
   GEN2_NICKNAME: { hiragana: twoGenBoxHiraganaGrid, katakana: twoGenBoxKatakanaGrid },
   GEN2_BOX: { hiragana: twoGenBoxHiraganaGrid, katakana: twoGenBoxKatakanaGrid },

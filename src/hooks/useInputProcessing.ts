@@ -10,7 +10,9 @@ export const useInputProcessing = () => {
   const [currentVersion, setCurrentVersion] = useState<GameVersion>("GEN1");
 
   const sequences = useMemo(() => {
-    if (!inputText) return [];
+    if (!inputText) {
+      return [];
+    }
 
     const grid = createGrid(currentVersion, false);
     const { chars, modes } = decomposeTextWithMode(inputText, false, currentVersion);

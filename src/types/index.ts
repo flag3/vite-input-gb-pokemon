@@ -15,7 +15,7 @@ export interface CharacterGrid {
   isHiragana: boolean;
   width: number;
   height: number;
-  grid: CharacterPosition[];
+  grid: Array<CharacterPosition>;
 }
 
 export interface StateHistory {
@@ -27,5 +27,5 @@ export interface StateHistory {
 
 export type InputPath = {
   char: string;
-  actions: InputAction[];
+  actions: Array<InputAction>;
 };

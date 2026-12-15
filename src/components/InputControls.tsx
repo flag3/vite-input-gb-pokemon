@@ -10,7 +10,7 @@ import {
   Text,
   TextInput,
 } from "@primer/react";
-import { type ChangeEvent, type CompositionEvent } from "react";
+import type { ChangeEvent, CompositionEvent } from "react";
 
 interface InputControlsProps {
   inputText: string;

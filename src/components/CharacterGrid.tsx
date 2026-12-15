@@ -9,11 +9,11 @@ interface CharacterGridProps {
 
 export const CharacterGrid = ({ grid, currentPosition }: CharacterGridProps) => {
   const getGroupedCells = () => {
-    const cells: {
+    const cells: Array<{
       char: string;
-      x: number[];
+      x: Array<number>;
       y: number;
-    }[] = [];
+    }> = [];
 
     grid.grid.forEach((char) => {
       const existingGroup = GROUPABLE_CHARS.includes(char.char)

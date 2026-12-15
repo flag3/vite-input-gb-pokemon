@@ -7,7 +7,7 @@ import { useState, useCallback, useEffect, useMemo } from "react";
 
 const BASE_STEP_INTERVAL_MS = 500;
 
-const initialHistory = (): StateHistory[] => [
+const initialHistory = (): Array<StateHistory> => [
   {
     position: { x: 0, y: 0 },
     isHiragana: false,
@@ -22,12 +22,13 @@ const initialHistory = (): StateHistory[] => [
  * 全ステップ消化済みの場合は履歴をそのまま返す。
  */
 export const advanceHistory = (
-  history: StateHistory[],
-  sequences: InputPath[],
+  history: Array<StateHistory>,
+  sequences: Array<InputPath>,
   currentVersion: GameVersion,
-): StateHistory[] => {
+): Array<StateHistory> => {
   const currentStep = history.length - 1;
-  const lastState = history[history.length - 1];
+  // 履歴は初期状態を必ず含むので空にならない
+  const lastState = history.at(-1)!;
 
   let stepCount = 0;
   const newPosition = { ...lastState.position };
@@ -104,11 +105,11 @@ export const advanceHistory = (
 export const usePlayback = (
   inputText: string,
   currentVersion: GameVersion,
-  sequences: InputPath[],
+  sequences: Array<InputPath>,
 ) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [playbackSpeed, setPlaybackSpeed] = useState(1);
-  const [stateHistory, setStateHistory] = useState<StateHistory[]>(initialHistory);
+  const [stateHistory, setStateHistory] = useState<Array<StateHistory>>(initialHistory);
 
   const totalSteps = useMemo(
     () => sequences.reduce((sum, seq) => sum + seq.actions.length, 0),
@@ -116,7 +117,7 @@ export const usePlayback = (
   );
 
   // 履歴が唯一の状態源。現在位置・モード・ステップ数はすべてここから導出する
-  const currentState = stateHistory[stateHistory.length - 1];
+  const currentState = stateHistory.at(-1)!;
   const currentStep = stateHistory.length - 1;
 
   const handleStepForward = useCallback(() => {
@@ -141,9 +142,22 @@ export const usePlayback = (
     setIsPlaying(!isPlaying);
   }, [currentStep, totalSteps, isPlaying, handleReset]);
 
+  // 入力やバージョンが変わったら再生状態をリセットする（エフェクトではなくレンダー中に調整）
+  const resetKey = `${currentVersion}\u0000${inputText}`;
+  const [prevResetKey, setPrevResetKey] = useState(resetKey);
+  if (resetKey !== prevResetKey) {
+    setPrevResetKey(resetKey);
+    setIsPlaying(false);
+    setStateHistory(initialHistory());
+  }
+
+  // 最後まで再生したら停止する
+  if (isPlaying && currentStep >= totalSteps) {
+    setIsPlaying(false);
+  }
+
   useEffect(() => {
     if (!isPlaying || currentStep >= totalSteps) {
-      setIsPlaying(false);
       return;
     }
 
@@ -153,10 +167,6 @@ export const usePlayback = (
 
     return () => clearTimeout(timer);
   }, [isPlaying, currentStep, totalSteps, playbackSpeed, handleStepForward]);
-
-  useEffect(() => {
-    handleReset();
-  }, [inputText, currentVersion, handleReset]);
 
   return {
     isPlaying,

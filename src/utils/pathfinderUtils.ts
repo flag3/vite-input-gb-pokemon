@@ -33,12 +33,12 @@ export const findShortestPath = (
   from: CharacterPosition,
   to: CharacterPosition,
   grid: CharacterGrid,
-): InputAction[] => {
-  const queue: { position: CharacterPosition; actions: InputAction[] }[] = [
+): Array<InputAction> => {
+  const queue: Array<{ position: CharacterPosition; actions: Array<InputAction> }> = [
     { position: from, actions: [] },
   ];
   const visited = new Set<string>();
-  const directions: InputAction[] = ["↑", "↓", "←", "→"];
+  const directions: Array<InputAction> = ["↑", "↓", "←", "→"];
 
   if (grid.version !== "GEN1") {
     directions.push("S");

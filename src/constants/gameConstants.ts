@@ -37,7 +37,11 @@ export const isDiacriticalMark = (char: string): boolean => {
 export const GROUPABLE_CHARS = ["かな", "カナ", "ていせい", "けってい"];
 
 // 濁点・半濁点の対応マップ
-export const DAKUTEN_MAP: Record<string, [string, string]> = {
+interface DakutenMap {
+  readonly [char: string]: [string, string];
+}
+
+export const DAKUTEN_MAP: DakutenMap = {
   が: ["か", "゛"],
   ぎ: ["き", "゛"],
   ぐ: ["く", "゛"],
