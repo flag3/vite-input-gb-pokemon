@@ -1,7 +1,7 @@
-import { BASE_GRIDS } from "../constants/characterGrids";
-import type { CharacterGrid, CharacterPosition, InputAction } from "../types";
-import { calculateNextPosition } from "./gridNavigation";
-import { HIRAGANA_KATAKANA_MAP } from "./gridPositions";
+import { BASE_GRIDS } from "../keyboard/characterGrids";
+import type { CharacterGrid, CharacterPosition, InputAction } from "../keyboard/types";
+import { calculateNextPosition } from "../keyboard/gridNavigation";
+import { HIRAGANA_KATAKANA_MAP } from "../keyboard/gridPositions";
 
 /**
  * 文字の位置と、見つかったグリッドの入力モードを返す

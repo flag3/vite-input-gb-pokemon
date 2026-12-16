@@ -1,8 +1,8 @@
-import { createGrid } from "../../constants/characterGrids";
-import { DAKUTEN_REVERSE_MAP, MAX_CHAR_LIMITS } from "../../constants/gameConstants";
-import type { GameVersion } from "../../types";
-import { decomposeTextWithMode } from "../characterMapping";
-import { findInputSequence } from "../pathfinder";
+import { createGrid } from "../keyboard/characterGrids";
+import { DAKUTEN_REVERSE_MAP, MAX_CHAR_LIMITS } from "../keyboard/gameRules";
+import type { GameVersion } from "../keyboard/types";
+import { decomposeTextWithMode } from "./characterMapping";
+import { findInputSequence } from "../pathfinding/pathfinder";
 import { describe, test, expect } from "vitest";
 
 // 可視文字数をカウント（濁点付き文字は1文字としてカウント）

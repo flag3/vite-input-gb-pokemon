@@ -1,6 +1,6 @@
-import type { CharacterGrid, CharacterPosition, InputAction } from "../types";
-import { getSpacePositions } from "./gridPositions";
-import { findShortestPath } from "./pathfinderUtils";
+import type { CharacterGrid, CharacterPosition, InputAction } from "../keyboard/types";
+import { getSpacePositions } from "../keyboard/gridPositions";
+import { findShortestPath } from "./shortestPath";
 
 /**
  * 最適なスペース位置を見つける

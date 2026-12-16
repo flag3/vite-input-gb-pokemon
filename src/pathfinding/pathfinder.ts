@@ -1,6 +1,7 @@
-import { CONFIRM_POSITIONS, MAX_CHAR_LIMITS, isDakutenChar } from "../constants/gameConstants";
-import type { CharacterGrid, CharacterPosition, InputAction, InputPath } from "../types";
-import { findCharacterPosition, findShortestPath } from "./pathfinderUtils";
+import { CONFIRM_POSITIONS, MAX_CHAR_LIMITS, isDakutenChar } from "../keyboard/gameRules";
+import type { CharacterGrid, CharacterPosition, InputAction } from "../keyboard/types";
+import type { InputPath } from "./types";
+import { findCharacterPosition, findShortestPath } from "./shortestPath";
 import { findOptimalSpacePosition } from "./spacePathfinder";
 
 /**

@@ -1,4 +1,4 @@
-import { BASE_GRIDS } from "../characterGrids";
+import { BASE_GRIDS } from "./characterGrids";
 import { expect, test } from "vitest";
 
 // 旧実装のグリッドを row.join("") した既知の正解値

@@ -1,5 +1,5 @@
-import { createGrid } from "../constants/characterGrids";
-import type { CharacterPosition, GameVersion } from "../types";
+import { createGrid } from "./characterGrids";
+import type { CharacterPosition, GameVersion } from "./types";
 
 /**
  * ひらがな/カタカナの対応マップ

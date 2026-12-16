@@ -1,4 +1,4 @@
-import type { CharacterGrid, GameVersion } from "../types";
+import type { CharacterGrid, GameVersion } from "./types";
 
 const hiraganaGrid = [
   ["あ", "か", "さ", "た", "な", "は", "ま", "や", "ら"],

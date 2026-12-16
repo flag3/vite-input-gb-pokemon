@@ -1,5 +1,5 @@
 import "./App.css";
-import InputSimulator from "./components/InputSimulator";
+import InputSimulator from "./InputSimulator";
 
 function App() {
   return <InputSimulator />;

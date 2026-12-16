@@ -1,6 +1,6 @@
-import { createGrid } from "../../constants/characterGrids";
-import type { GameVersion } from "../../types";
-import { findCharacterPosition } from "../pathfinderUtils";
+import { createGrid } from "../keyboard/characterGrids";
+import type { GameVersion } from "../keyboard/types";
+import { findCharacterPosition } from "./shortestPath";
 import { expect, test } from "vitest";
 
 test.each<GameVersion>(["GEN1", "GEN2_NICKNAME", "GEN2_BOX", "GEN2_MAIL"])(

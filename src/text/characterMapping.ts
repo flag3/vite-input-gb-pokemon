@@ -1,12 +1,13 @@
-import { BASE_GRIDS } from "../constants/characterGrids";
+import { BASE_GRIDS } from "../keyboard/characterGrids";
 import {
   DAKUTEN_MAP,
   DAKUTEN_REVERSE_MAP,
   isDakutenChar,
   isDiacriticalMark,
   isControlChar,
-} from "../constants/gameConstants";
-import type { GameVersion, StateHistory } from "../types";
+} from "../keyboard/gameRules";
+import type { GameVersion } from "../keyboard/types";
+import type { StateHistory } from "../playback/types";
 
 // 半角から全角への変換マップ
 interface CharMap {

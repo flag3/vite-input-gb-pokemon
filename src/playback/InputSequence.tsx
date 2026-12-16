@@ -1,5 +1,6 @@
-import type { InputPath, StateHistory } from "../types";
-import { getDisplayText } from "../utils/characterMapping";
+import type { InputPath } from "../pathfinding/types";
+import type { StateHistory } from "./types";
+import { getDisplayText } from "../text/characterMapping";
 import { Label, ProgressBar, Stack, Text } from "@primer/react";
 
 interface InputSequenceProps {

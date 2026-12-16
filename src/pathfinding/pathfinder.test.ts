@@ -1,7 +1,7 @@
-import { createGrid } from "../../constants/characterGrids";
-import type { GameVersion } from "../../types";
-import { decomposeTextWithMode } from "../characterMapping";
-import { findInputSequence } from "../pathfinder";
+import { createGrid } from "../keyboard/characterGrids";
+import type { GameVersion } from "../keyboard/types";
+import { decomposeTextWithMode } from "../text/characterMapping";
+import { findInputSequence } from "./pathfinder";
 import { describe, test, expect } from "vitest";
 
 describe("pathfinder - 入力シーケンス生成", () => {

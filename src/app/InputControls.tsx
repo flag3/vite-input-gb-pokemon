@@ -1,4 +1,4 @@
-import type { GameVersion } from "../types";
+import type { GameVersion } from "../keyboard/types";
 import { Icon } from "@iconify/react";
 import {
   ButtonGroup,

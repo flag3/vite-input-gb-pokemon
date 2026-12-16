@@ -1,8 +1,8 @@
-import { createGrid } from "../constants/characterGrids";
-import { MAX_CHAR_LIMITS } from "../constants/gameConstants";
-import type { GameVersion } from "../types";
-import { decomposeTextWithMode, normalizeSpaces } from "../utils/characterMapping";
-import { findInputSequence } from "../utils/pathfinder";
+import { createGrid } from "../keyboard/characterGrids";
+import { MAX_CHAR_LIMITS } from "../keyboard/gameRules";
+import type { GameVersion } from "../keyboard/types";
+import { decomposeTextWithMode, normalizeSpaces } from "../text/characterMapping";
+import { findInputSequence } from "../pathfinding/pathfinder";
 import { useState, useCallback, useMemo } from "react";
 
 export const useInputProcessing = () => {

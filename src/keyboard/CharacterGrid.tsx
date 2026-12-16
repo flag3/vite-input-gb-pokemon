@@ -1,5 +1,5 @@
-import { GROUPABLE_CHARS } from "../constants/gameConstants";
-import type { CharacterGrid as CharacterGridType, Position } from "../types";
+import { GROUPABLE_CHARS } from "./gameRules";
+import type { CharacterGrid as CharacterGridType, Position } from "./types";
 import type { CSSProperties } from "react";
 
 interface CharacterGridProps {

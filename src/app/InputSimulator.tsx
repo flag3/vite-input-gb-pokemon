@@ -1,9 +1,9 @@
-import { createGrid } from "../constants/characterGrids";
-import { useInputProcessing } from "../hooks/useInputProcessing";
-import { usePlayback } from "../hooks/usePlayback";
-import { CharacterGrid } from "./CharacterGrid";
+import { createGrid } from "../keyboard/characterGrids";
+import { useInputProcessing } from "./useInputProcessing";
+import { usePlayback } from "../playback/usePlayback";
+import { CharacterGrid } from "../keyboard/CharacterGrid";
 import { InputControls } from "./InputControls";
-import { InputSequence } from "./InputSequence";
+import { InputSequence } from "../playback/InputSequence";
 import type { CSSProperties } from "react";
 
 const InputSimulator = () => {

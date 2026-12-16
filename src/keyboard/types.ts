@@ -17,15 +17,3 @@ export interface CharacterGrid {
   height: number;
   grid: Array<CharacterPosition>;
 }
-
-export interface StateHistory {
-  position: Position;
-  isHiragana: boolean;
-  action: InputAction | null;
-  inputChar: string | null;
-}
-
-export type InputPath = {
-  char: string;
-  actions: Array<InputAction>;
-};

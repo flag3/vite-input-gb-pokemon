@@ -1,5 +1,5 @@
-import { CONFIRM_POSITIONS } from "../constants/gameConstants";
-import type { InputAction, CharacterGrid, Position } from "../types";
+import { CONFIRM_POSITIONS } from "./gameRules";
+import type { InputAction, CharacterGrid, Position } from "./types";
 
 /**
  * キー操作に応じた次の位置を計算します

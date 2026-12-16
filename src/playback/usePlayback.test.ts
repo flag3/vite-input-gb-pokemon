@@ -1,8 +1,9 @@
-import { createGrid } from "../../constants/characterGrids";
-import type { GameVersion, StateHistory } from "../../types";
-import { decomposeTextWithMode, getDisplayText } from "../../utils/characterMapping";
-import { findInputSequence } from "../../utils/pathfinder";
-import { advanceHistory } from "../usePlayback";
+import { createGrid } from "../keyboard/characterGrids";
+import type { GameVersion } from "../keyboard/types";
+import type { StateHistory } from "./types";
+import { decomposeTextWithMode, getDisplayText } from "../text/characterMapping";
+import { findInputSequence } from "../pathfinding/pathfinder";
+import { advanceHistory } from "./usePlayback";
 import { describe, test, expect } from "vitest";
 
 const buildSequences = (text: string, version: GameVersion) => {

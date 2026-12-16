@@ -1,8 +1,10 @@
-import { createGrid } from "../constants/characterGrids";
-import { CONFIRM_POSITIONS, MAX_CHAR_LIMITS, isControlChar } from "../constants/gameConstants";
-import type { GameVersion, InputPath, StateHistory } from "../types";
-import { getDisplayText } from "../utils/characterMapping";
-import { calculateNextPosition } from "../utils/gridNavigation";
+import { createGrid } from "../keyboard/characterGrids";
+import { CONFIRM_POSITIONS, MAX_CHAR_LIMITS, isControlChar } from "../keyboard/gameRules";
+import type { GameVersion } from "../keyboard/types";
+import type { InputPath } from "../pathfinding/types";
+import type { StateHistory } from "./types";
+import { getDisplayText } from "../text/characterMapping";
+import { calculateNextPosition } from "../keyboard/gridNavigation";
 import { useState, useCallback, useEffect, useMemo } from "react";
 
 const BASE_STEP_INTERVAL_MS = 500;

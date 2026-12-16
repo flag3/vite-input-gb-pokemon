@@ -1,4 +1,4 @@
-import App from "./App.tsx";
+import App from "./app/App.tsx";
 import "./index.css";
 import "@primer/primitives/dist/css/base/size/size.css";
 import "@primer/primitives/dist/css/functional/size/radius.css";
